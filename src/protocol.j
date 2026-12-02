@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-3.0-only
 # SPDX-FileCopyrightText: Copyright (C) 2026 mplx <developer@mplx.eu>
-# pragma-jennifer-version: >=0.27.0
+# pragma-jennifer-version: >=0.28.0
 # pragma-jennifer-capability: net
 
 /**
@@ -13,6 +13,7 @@
 use io;
 use xml;
 use strings;
+use net;
 
 import "http.j" as http;
 import "./types.j" as types;
@@ -55,16 +56,15 @@ func authHeaders(version as string) {
  * @since 0.1
  */
 func postAuthXml(prof as types.Profile, body as string) {
-    def noCa as bytes;
-    def tls as http.TlsOptions init http.TlsOptions{skipVerify: $prof.insecure, caCert: $noCa};
-    def resp as http.Response init http.requestWithTls(
+    def opts as http.Options init http.defaultOptions();
+    $opts.timeoutMs = types.HTTP_TIMEOUT_MS;
+    $opts.tlsOptions = net.TLSOptions{skipVerify: $prof.insecure};
+    def resp as http.Response init http.send(
         "POST",
         $prof.server,
         authHeaders($prof.version),
         $body,
-        types.HTTP_TIMEOUT_MS,
-        0,
-        $tls);
+        $opts);
     if ($resp.status < 200 or $resp.status >= 300) {
         util.fail(
             "gateway",

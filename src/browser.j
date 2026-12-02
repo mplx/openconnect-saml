@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-3.0-only
 # SPDX-FileCopyrightText: Copyright (C) 2026 mplx <developer@mplx.eu>
-# pragma-jennifer-version: >=0.27.0
+# pragma-jennifer-version: >=0.28.0
 # pragma-jennifer-capability: net
 # pragma-jennifer-capability: exec
 
@@ -46,9 +46,9 @@ func launchBrowser(prof as types.Profile, url as string) {
     try {
         # Nothing waits on this one, and a captured stream with no reader is a
         # pipe waiting to fill.
-        def child as os.Process init os.spawn(
+        def child as os.Process init os.spawnWith(
             [$prof.browser, $url],
-            {"stdout": "discard", "stderr": "discard"});
+            os.SpawnOptions{stdout: "discard", stderr: "discard"});
         util.note($prof, io.sprintf("launched %s (pid %d)", $prof.browser, $child.pid));
         return true;
     } catch (e) {
@@ -357,7 +357,12 @@ func cdpEndpoint(port as int, waitMs as int, child as os.Process, logPath as str
     def waited as int init 0;
     while ($waited < $waitMs) {
         try {
-            def r as http.Response init http.requestWith("GET", $url, {}, "", 2000, 0);
+            def r as http.Response init http.send(
+                "GET",
+                $url,
+                {},
+                "",
+                http.Options{timeoutMs: 2000});
             if ($r.status == 200) {
                 return json.asString(json.decode($r.body), "/webSocketDebuggerUrl");
             }
@@ -563,12 +568,18 @@ func captureTokenViaCdp(prof as types.Profile, ar as types.AuthRequest) {
     # rather than only that the port never opened.
     def logPath as string init fs.makeTempFile();
     defer util.removeQuietly($logPath);
-    def child as os.Process init os.spawn($argv, {"stdout": "discard", "stderr": $logPath});
+    def child as os.Process init os.spawnWith(
+        $argv,
+        os.SpawnOptions{stdout: "discard", stderr: $logPath});
     errdefer stopBrowser($child);
     util.note($prof, io.sprintf("browser pid %d", $child.pid));
 
     def wsUrl as string init cdpEndpoint($prof.cdpPort, 20000, $child, $logPath);
-    def conn as websocket.Conn init websocket.connectWith($wsUrl, types.CDP_RECEIVE_MS);
+    # connectOptions: the one form of 0.28.0 and 0.29.0 (where connectWith
+    # takes these options); move to connectWith with the 0.29.0 floor.
+    def conn as websocket.Conn init websocket.connectOptions(
+        $wsUrl,
+        websocket.Options{timeoutMs: types.CDP_RECEIVE_MS});
     errdefer closeCaptureBrowser($conn, $child);
 
     def host as string init uri.parse($prof.server).host;

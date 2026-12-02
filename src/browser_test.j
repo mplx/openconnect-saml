@@ -137,7 +137,7 @@ func testBrowserLaunchPrefixIsEmptyWhenUnprivileged() {
 func testBrowserLaunchPrefixHandsTheBrowserBack() {
     def argv as list of string init browserLaunchPrefix(fixtureOwner());
     testing.assertEqual($argv[0], "sudo");
-    # -n: os.spawn gives the browser no terminal to prompt on.
+    # -n: os.spawnWith gives the browser no terminal to prompt on.
     testing.assertEqual($argv[1], "-n");
     testing.assertEqual($argv[2], "-u");
     testing.assertEqual($argv[3], "jdoe");

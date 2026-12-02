@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-3.0-only
 # SPDX-FileCopyrightText: Copyright (C) 2026 mplx <developer@mplx.eu>
-# pragma-jennifer-version: >=0.27.0
+# pragma-jennifer-version: >=0.28.0
 # pragma-jennifer-capability: net
 # pragma-jennifer-capability: exec
 
@@ -20,6 +20,7 @@ use maps;
 use lists;
 use convert;
 use term;
+use net;
 
 import "html.j" as html;
 import "http.j" as http;
@@ -898,10 +899,9 @@ func closeSessions(sessions as list of http.Session) {
  * @since 0.2
  */
 func browserlessToken(prof as types.Profile, ar as types.AuthRequest, creds as types.Credentials) {
-    def noCa as bytes;
     def opts as http.Options init http.defaultOptions();
     $opts.timeoutMs = types.HTTP_TIMEOUT_MS;
-    $opts.tls = http.TlsOptions{skipVerify: $prof.insecure, caCert: $noCa};
+    $opts.tlsOptions = net.TLSOptions{skipVerify: $prof.insecure};
 
     # Lower case to match what sessionFor records.
     def gatewayHost as string init strings.lower(uri.parse($prof.server).host);
