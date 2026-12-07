@@ -1,13 +1,13 @@
 # SPDX-License-Identifier: LGPL-3.0-only
 # SPDX-FileCopyrightText: Copyright (C) 2026 mplx <developer@mplx.eu>
-# pragma-jennifer-version: >=0.28.0
+# pragma-jennifer-version: >=0.29.0
 # pragma-jennifer-capability: net
 
 /**
  * The data every other module passes around, and the constants they share.
  *
  * @module types
- * @version 0.8.0
+ * @version 0.9.0
  */
 
 import "http.j" as http;
@@ -21,7 +21,7 @@ export def const APP as string init "ocsaml";
  * This program's own version, reported by --version.
  * @since 0.1
  */
-export def const APP_VERSION as string init "0.8.0";
+export def const APP_VERSION as string init "0.9.0";
 
 /**
  * The AnyConnect client version we claim to be.

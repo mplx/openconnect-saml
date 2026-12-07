@@ -1,6 +1,6 @@
 [package]
 name = "ocsaml"
-version = "0.8.0"
+version = "0.9.0"
 description = "Connect to a Cisco AnyConnect gateway that authenticates with SAML/SSO, using your ordinary desktop browser and plain openconnect."
 license = "LGPL-3.0-only"
 authors = ["mplx <developer@mplx.eu>"]
@@ -13,6 +13,6 @@ deck = "https://raw.githubusercontent.com/mplx/openconnect-saml/main/deck.toml"
 homepage = "https://github.com/mplx/openconnect-saml"
 
 [engines]
-jennifer = ">=0.28.0"
+jennifer = ">=0.29.0"
 
 [decks]

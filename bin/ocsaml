@@ -1,7 +1,7 @@
 #!/usr/bin/env -S jennifer run
 # SPDX-License-Identifier: LGPL-3.0-only
 # SPDX-FileCopyrightText: Copyright (C) 2026 mplx <developer@mplx.eu>
-# pragma-jennifer-version: >=0.28.0
+# pragma-jennifer-version: >=0.29.0
 # pragma-jennifer-capability: net
 # pragma-jennifer-capability: exec
 
@@ -17,7 +17,7 @@
  * See ocsaml(1) for the interface and the README for the protocol.
  *
  * @module ocsaml
- * @version 0.8.0
+ * @version 0.9.0
  * @see src/saml.j
  * @example
  *   ocsaml probe   --server https://vpn.example.com/saml

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-3.0-only
 # SPDX-FileCopyrightText: Copyright (C) 2026 mplx <developer@mplx.eu>
-# pragma-jennifer-version: >=0.28.0
+# pragma-jennifer-version: >=0.29.0
 # pragma-jennifer-capability: net
 # pragma-jennifer-capability: exec
 
@@ -11,7 +11,7 @@
  * the entry point; everything real lives in commands.j and what that imports.
  *
  * @module saml
- * @version 0.8.0
+ * @version 0.9.0
  * @see README.md
  */
 

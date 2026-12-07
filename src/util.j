@@ -1,13 +1,13 @@
 # SPDX-License-Identifier: LGPL-3.0-only
 # SPDX-FileCopyrightText: Copyright (C) 2026 mplx <developer@mplx.eu>
-# pragma-jennifer-version: >=0.28.0
+# pragma-jennifer-version: >=0.29.0
 
 /**
  * Small helpers with no topic of their own: errors, escaping, shell quoting, byte and
  * string shaping.
  *
  * @module util
- * @version 0.8.0
+ * @version 0.9.0
  */
 
 use io;

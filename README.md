@@ -18,8 +18,8 @@ ocsaml disconnect
 ## Requirements
 
 - `openconnect`
-- `jennifer` **>=0.28.0**;
-  the program declares `pragma-jennifer-version: >=0.28.0`
+- `jennifer` **>=0.29.0** (`websocket.connectWith` with options);
+  the program declares `pragma-jennifer-version: >=0.29.0`
 - a browser; Chromium-based (chromium, chrome, brave, vivaldi, edge) also gets
   automatic cookie capture
 

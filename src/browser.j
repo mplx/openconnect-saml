@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-3.0-only
 # SPDX-FileCopyrightText: Copyright (C) 2026 mplx <developer@mplx.eu>
-# pragma-jennifer-version: >=0.28.0
+# pragma-jennifer-version: >=0.29.0
 # pragma-jennifer-capability: net
 # pragma-jennifer-capability: exec
 
@@ -9,7 +9,7 @@
  * works, by asking you to paste it where it does not.
  *
  * @module browser
- * @version 0.8.0
+ * @version 0.9.0
  */
 
 use io;
@@ -575,9 +575,7 @@ func captureTokenViaCdp(prof as types.Profile, ar as types.AuthRequest) {
     util.note($prof, io.sprintf("browser pid %d", $child.pid));
 
     def wsUrl as string init cdpEndpoint($prof.cdpPort, 20000, $child, $logPath);
-    # connectOptions: the one form of 0.28.0 and 0.29.0 (where connectWith
-    # takes these options); move to connectWith with the 0.29.0 floor.
-    def conn as websocket.Conn init websocket.connectOptions(
+    def conn as websocket.Conn init websocket.connectWith(
         $wsUrl,
         websocket.Options{timeoutMs: types.CDP_RECEIVE_MS});
     errdefer closeCaptureBrowser($conn, $child);

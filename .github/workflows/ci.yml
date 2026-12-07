@@ -28,13 +28,13 @@ jobs:
     runs-on: ubuntu-latest
     container:
       # The official Jennifer image, a release that meets the program's
-      # `# pragma-jennifer-version: >=0.28.0`. Hardcoded rather than an env
+      # `# pragma-jennifer-version: >=0.29.0`. Hardcoded rather than an env
       # var because `container.image` does not take the `env` context.
       #
       # ENTRYPOINT is `jennifer`, but a job container's entrypoint is replaced
       # by the runner, so `run:` steps get the image's shell as usual. Debian
       # userland, so bash, coreutils and the runner's mounted node all work.
-      image: ghcr.io/jennifer-language/jennifer:0.28.0
+      image: ghcr.io/jennifer-language/jennifer:0.29.0
       # The image runs as a non-root user; the checked-out workspace belongs to
       # the runner, so take root to avoid fighting over file ownership.
       options: --user root
