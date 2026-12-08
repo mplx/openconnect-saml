@@ -34,7 +34,7 @@ import "./util.j" as util;
  * @return {string} the output of `openconnect --help`, "" when it cannot be run
  * @since 0.4
  */
-export func openconnectHelp() {
+export func openconnectHelp() as string {
     try {
         def r as os.Result init os.run(["openconnect", "--help"]);
         return $r.stdout + $r.stderr;
@@ -49,7 +49,7 @@ export func openconnectHelp() {
  * @return {bool} true when it mentions --external-browser
  * @since 0.4
  */
-export func helpHasExternalBrowser(help as string) {
+export func helpHasExternalBrowser(help as string) as bool {
     return strings.contains($help, "--external-browser");
 }
 
@@ -60,7 +60,7 @@ export func helpHasExternalBrowser(help as string) {
  * @return {bool} true when its help text mentions --external-browser
  * @since 0.1
  */
-export func supportsExternalBrowser() {
+export func supportsExternalBrowser() as bool {
     return helpHasExternalBrowser(openconnectHelp());
 }
 
@@ -74,7 +74,7 @@ export func supportsExternalBrowser() {
  * @return {list of string} the prefix words, empty when no helper is configured
  * @since 0.1
  */
-export func sudoPrefix(prof as types.Profile, nonInteractive as bool) {
+export func sudoPrefix(prof as types.Profile, nonInteractive as bool) as list of string {
     def argv as list of string init [];
     if ($prof.sudo != "") {
         $argv[] = $prof.sudo;
@@ -91,7 +91,7 @@ export func sudoPrefix(prof as types.Profile, nonInteractive as bool) {
  * @throws {Error} kind "privilege" when credentials are not already cached
  * @since 0.1
  */
-export func checkPrivilege(prof as types.Profile) {
+export func checkPrivilege(prof as types.Profile) as null {
     if ($prof.sudo == "") {
         return;
     }
@@ -183,7 +183,7 @@ func openconnectArgv(prof as types.Profile, sess as types.Session, background as
  * @param sess {Session} the authenticated session
  * @since 0.1
  */
-export func printCommand(prof as types.Profile, sess as types.Session) {
+export func printCommand(prof as types.Profile, sess as types.Session) as null {
     io.printf(
         "\nprintf '%%s\\n' %s \\\n  | %s\n\n",
         util.shellQuote($sess.cookie),
@@ -208,7 +208,7 @@ export func printCommand(prof as types.Profile, sess as types.Session) {
  * @throws {Error} kind "privilege" or "openconnect" when the tunnel does not come up
  * @since 0.1
  */
-export func startTunnel(prof as types.Profile, sess as types.Session) {
+export func startTunnel(prof as types.Profile, sess as types.Session) as int {
     checkPrivilege($prof);
     def logPath as string init config.logFileFor($prof);
     def inner as string init "exec " + util.shellJoin(openconnectArgv($prof, $sess, true)) + " >" +
@@ -265,11 +265,11 @@ func parseAuthenticateOutput(out as string) {
  * It runs as the invoking user, so the browser lands in their desktop session
  * instead of root's; only the tunnel itself is then started with privilege.
  * @param prof {Profile} the active profile
- * @return {Session} the cookie, connect URL and certificate pin openconnect obtained
+ * @return {types.Session} the cookie, connect URL and certificate pin openconnect obtained
  * @throws {Error} kind "openconnect" when authentication fails or yields no cookie
  * @since 0.1
  */
-export func authenticateExternally(prof as types.Profile) {
+export func authenticateExternally(prof as types.Profile) as types.Session {
     def argv as list of string init ["openconnect"];
     for (def a in clientArgs($prof)) {
         $argv[] = $a;
@@ -326,7 +326,7 @@ export func authenticateExternally(prof as types.Profile) {
  * @return {int} the pid, or 0 when there is no usable pid file
  * @since 0.1
  */
-export func readPid(prof as types.Profile) {
+export func readPid(prof as types.Profile) as int {
     def f as string init config.pidFileFor($prof);
     if (not fs.exists($f)) {
         return 0;
@@ -350,7 +350,7 @@ export func readPid(prof as types.Profile) {
  * @return {bool} true when /proc has an entry for it
  * @since 0.1
  */
-export func pidAlive(pid as int) {
+export func pidAlive(pid as int) as bool {
     if ($pid <= 0) {
         return false;
     }
@@ -366,7 +366,7 @@ export func pidAlive(pid as int) {
  * @return {bool} true when that process is still openconnect
  * @since 0.4
  */
-export func pidIsOpenconnect(pid as int) {
+export func pidIsOpenconnect(pid as int) as bool {
     if (not pidAlive($pid)) {
         return false;
     }

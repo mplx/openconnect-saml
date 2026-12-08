@@ -177,7 +177,7 @@ export def struct BrowserOwner {
  * @return {Profile} the starting point for both config loading and the no-config case
  * @since 0.1
  */
-export func defaultProfile() {
+export func defaultProfile() as Profile {
     return Profile{
         name: "",
         server: "",

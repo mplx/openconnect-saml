@@ -1001,12 +1001,12 @@ func browserlessToken(prof as types.Profile, ar as types.AuthRequest, creds as t
 /**
  * Authenticate with no browser at all, submitting the credentials ourselves.
  * @param prof {Profile} the active profile
- * @return {Session} the authenticated session
+ * @return {types.Session} the authenticated session
  * @throws {Error} kind "config" with --insecure, else "auth" or "gateway" when
  *     the login fails
  * @since 0.2
  */
-export func authenticateBrowserless(prof as types.Profile) {
+export func authenticateBrowserless(prof as types.Profile) as types.Session {
     # Other modes risk a token; this one submits the password. Skipping
     # verification would hand it to whatever answers the connection.
     if ($prof.insecure) {

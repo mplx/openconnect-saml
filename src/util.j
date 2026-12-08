@@ -31,7 +31,7 @@ import "./types.j" as types;
  * @throws {Error} always, with the given kind and message
  * @since 0.1
  */
-export func fail(kind as string, message as string) {
+export func fail(kind as string, message as string) as null {
     throw Error{kind: $kind, message: $message, file: "", line: 0, col: 0};
 }
 
@@ -41,7 +41,7 @@ export func fail(kind as string, message as string) {
  * @return {string} the text with &, <, > and " replaced by entities
  * @since 0.1
  */
-export func xmlEscape(s as string) {
+export func xmlEscape(s as string) as string {
     def out as string init strings.replace($s, "&", "&amp;");
     $out = strings.replace($out, "<", "&lt;");
     $out = strings.replace($out, ">", "&gt;");
@@ -78,7 +78,7 @@ func isXmlNameChar(c as string, first as bool) {
  * @return {bool} true when usable as an element name
  * @since 0.4
  */
-export func isXmlName(s as string) {
+export func isXmlName(s as string) as bool {
     if ($s == "") {
         return false;
     }
@@ -99,7 +99,7 @@ export func isXmlName(s as string) {
  * @return {string} the same XML without its declaration
  * @since 0.1
  */
-export func stripXmlDecl(s as string) {
+export func stripXmlDecl(s as string) as string {
     def t as string init strings.trim($s);
     if (strings.startsWith($t, "<?xml")) {
         def i as int init strings.indexOf($t, "?>");
@@ -115,7 +115,7 @@ export func stripXmlDecl(s as string) {
  * @return {string} the host name, or "linux" if it cannot be determined
  * @since 0.1
  */
-export func hostName() {
+export func hostName() as string {
     def h as string init os.getEnv("HOSTNAME");
     if ($h != "") {
         return $h;
@@ -132,7 +132,7 @@ export func hostName() {
  * @return {string} the text with every unsafe character replaced by "-", never empty
  * @since 0.1
  */
-export func slug(s as string) {
+export func slug(s as string) as string {
     def out as string init "";
     for (def c in strings.chars($s)) {
         if (isSlugChar($c)) {
@@ -164,7 +164,7 @@ func isSlugChar(c as string) {
  * @param message {string} the line to write
  * @since 0.1
  */
-export func note(prof as types.Profile, message as string) {
+export func note(prof as types.Profile, message as string) as null {
     if ($prof.verbose) {
         io.eprintf("... %s\n", $message);
     }
@@ -179,7 +179,7 @@ export func note(prof as types.Profile, message as string) {
  * @return {bool} true for localhost, ::1 and 127.0.0.0/8
  * @since 0.4
  */
-export func isLoopbackHost(host as string) {
+export func isLoopbackHost(host as string) as bool {
     def h as string init strings.lower($host);
     if (strings.startsWith($h, "[") and strings.endsWith($h, "]")) {
         $h = $h[1..len($h) - 1];
@@ -224,7 +224,7 @@ func isOctet(s as string) {
  * @param path {string} the file to remove
  * @since 0.4
  */
-export func removeQuietly(path as string) {
+export func removeQuietly(path as string) as null {
     try {
         fs.remove($path);
     } catch (e) { # lint-disable: L103
@@ -238,7 +238,7 @@ export func removeQuietly(path as string) {
  * @return {string} the word in single quotes, with embedded quotes escaped
  * @since 0.1
  */
-export func shellQuote(s as string) {
+export func shellQuote(s as string) as string {
     return "'" + strings.replace($s, "'", "'\\''") + "'";
 }
 
@@ -248,7 +248,7 @@ export func shellQuote(s as string) {
  * @return {string} the words, each quoted, separated by spaces
  * @since 0.1
  */
-export func shellJoin(argv as list of string) {
+export func shellJoin(argv as list of string) as string {
     def parts as list of string init [];
     for (def a in $argv) {
         $parts[] = shellQuote($a);
@@ -265,7 +265,7 @@ export func shellJoin(argv as list of string) {
  * @return {string} its contents, or "" if it cannot be read
  * @since 0.1
  */
-export func readLog(path as string) {
+export func readLog(path as string) as string {
     try {
         if (fs.exists($path)) {
             return fs.readString($path);
@@ -284,7 +284,7 @@ export func readLog(path as string) {
  * @return {list of int} the bytes without the last character
  * @since 0.4
  */
-export func dropLastRune(acc as list of int) {
+export func dropLastRune(acc as list of int) as list of int {
     def out as list of int init $acc;
     while (len($out) > 0 and ($out[len($out) - 1] & 0xc0) == 0x80) {
         $out = $out[..len($out) - 1];
@@ -301,7 +301,7 @@ export func dropLastRune(acc as list of int) {
  * @return {string} the decoded text
  * @since 0.4
  */
-export func bytesToString(acc as list of int) {
+export func bytesToString(acc as list of int) as string {
     if (len($acc) == 0) {
         return "";
     }
@@ -320,7 +320,7 @@ export func bytesToString(acc as list of int) {
  * @return {string} the trail, one indented step per line
  * @since 0.2
  */
-export func renderTrail(trail as list of string) {
+export func renderTrail(trail as list of string) as string {
     def out as string init "";
     for (def i in 0..len($trail)) {
         $out = $out + io.sprintf("\n  %d) %s", $i + 1, $trail[$i]);
@@ -334,7 +334,7 @@ export func renderTrail(trail as list of string) {
  * @return {string} the text, quoted
  * @since 0.3
  */
-export func quoted(s as string) {
+export func quoted(s as string) as string {
     return "\"" + $s + "\"";
 }
 
@@ -347,7 +347,7 @@ export func quoted(s as string) {
  * @return {string} the path with `~` or `~/` replaced, else unchanged
  * @since 0.4
  */
-export func expandHome(p as string, home as string) {
+export func expandHome(p as string, home as string) as string {
     if ($p == "~") {
         return $home;
     }
@@ -367,7 +367,7 @@ export func expandHome(p as string, home as string) {
  *     bare hex of at least 40 digits, colons allowed
  * @since 0.4
  */
-export func isCertPin(s as string) {
+export func isCertPin(s as string) as bool {
     if (strings.startsWith($s, "pin-sha256:")) {
         return isBase64($s[11..]);
     }

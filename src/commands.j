@@ -350,7 +350,7 @@ func modeFlag(p as args.Parser) {
  * @return {int} the process exit status
  * @since 0.3
  */
-export func run() {
+export func run() as int {
     def topParser as args.Parser init args.parser(
         types.APP,
         "Connect to a Cisco AnyConnect gateway that authenticates with SAML/SSO.");

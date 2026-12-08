@@ -639,7 +639,7 @@ func captureTokenViaCdp(prof as types.Profile, ar as types.AuthRequest) {
  * @throws {Error} kind "auth" when nothing was captured or pasted
  * @since 0.1
  */
-export func askForToken(prof as types.Profile, ar as types.AuthRequest) {
+export func askForToken(prof as types.Profile, ar as types.AuthRequest) as string {
     def useCdp as bool init $prof.capture == "cdp";
     if ($prof.capture == "auto") {
         $useCdp = browserSpeaksCdp($prof.browser);

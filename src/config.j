@@ -255,12 +255,12 @@ func refusesPlainHttp(server as string, insecure as bool) {
  * The profile to act on: the config file overlaid with command-line flags.
  * Also normalises the gateway URL, prepending https:// when no scheme is given.
  * @param r {args.Result} the parsed command line
- * @return {Profile} the effective profile
+ * @return {types.Profile} the effective profile
  * @throws {Error} kind "config" when no gateway URL is configured or passed, or
  *     when it is a remote http:// URL and --insecure was not given
  * @since 0.1
  */
-export func resolveProfile(r as args.Result) {
+export func resolveProfile(r as args.Result) as types.Profile {
     def prof as types.Profile init loadProfile(args.asString($r, "profile"));
 
     if (args.asString($r, "server") != "") {
@@ -322,7 +322,7 @@ export func resolveProfile(r as args.Result) {
  * @return {string} an absolute path under /run, named after the profile
  * @since 0.1
  */
-export func pidFileFor(prof as types.Profile) {
+export func pidFileFor(prof as types.Profile) as string {
     return runFileFor($prof, ".pid");
 }
 
@@ -332,7 +332,7 @@ export func pidFileFor(prof as types.Profile) {
  * @return {string} an absolute path under /run, named after the profile
  * @since 0.1
  */
-export func logFileFor(prof as types.Profile) {
+export func logFileFor(prof as types.Profile) as string {
     return runFileFor($prof, ".log");
 }
 

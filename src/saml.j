@@ -22,6 +22,6 @@ import "./commands.j" as commands;
  * @return {int} the process exit status
  * @since 0.3
  */
-export func run() {
+export func run() as int {
     return commands.run();
 }

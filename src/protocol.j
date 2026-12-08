@@ -222,10 +222,10 @@ func rawElement(body as string, name as string) {
 
 /**
  * A zeroed AuthRequest, for a variable that is filled in later.
- * @return {AuthRequest} every field empty or false
+ * @return {types.AuthRequest} every field empty or false
  * @since 0.1
  */
-export func emptyAuthRequest() {
+export func emptyAuthRequest() as types.AuthRequest {
     return types.AuthRequest{
         loginUrl: "",
         loginFinalUrl: "",
@@ -373,11 +373,11 @@ func parseAuthComplete(prof as types.Profile, body as string) {
  * ever an attempt: fall back to the plain sso-v2 probe, which every SAML
  * gateway answers.
  * @param prof {Profile} the active profile
- * @return {AuthRequest} the gateway's answer, with externalRefused set if the offer failed
+ * @return {types.AuthRequest} the gateway's answer, with externalRefused set if the offer failed
  * @throws {Error} kind "gateway" when even the plain probe fails
  * @since 0.1
  */
-export func probeOfferingExternal(prof as types.Profile) {
+export func probeOfferingExternal(prof as types.Profile) as types.AuthRequest {
     try {
         return probeGateway($prof, true);
     } catch (e) {
@@ -408,11 +408,11 @@ func fallsBackToPlain(kind as string) {
  * Ask the gateway how it wants to authenticate.
  * @param prof {Profile} the active profile
  * @param offerExternal {bool} advertise single-sign-on-external-browser as well
- * @return {AuthRequest} the gateway's answer
+ * @return {types.AuthRequest} the gateway's answer
  * @throws {Error} kind "gateway" when the gateway refuses or answers unexpectedly
  * @since 0.1
  */
-export func probeGateway(prof as types.Profile, offerExternal as bool) {
+export func probeGateway(prof as types.Profile, offerExternal as bool) as types.AuthRequest {
     util.note($prof, "asking " + $prof.server + " how it wants to authenticate");
     return parseAuthRequest(postAuthXml($prof, initXml($prof, $offerExternal)));
 }
@@ -422,11 +422,14 @@ export func probeGateway(prof as types.Profile, offerExternal as bool) {
  * @param prof {Profile} the active profile
  * @param ar {AuthRequest} the gateway's answer to the init request
  * @param token {string} the SSO token, however it was obtained
- * @return {Session} the authenticated session
+ * @return {types.Session} the authenticated session
  * @throws {Error} kind "gateway" when the gateway rejects the token
  * @since 0.1
  */
-export func submitToken(prof as types.Profile, ar as types.AuthRequest, token as string) {
+export func submitToken(
+    prof as types.Profile,
+    ar as types.AuthRequest,
+    token as string) as types.Session {
     util.note($prof, "sending the token back to the gateway");
     return parseAuthComplete($prof, postAuthXml($prof, replyXml($prof, $ar, $token)));
 }
