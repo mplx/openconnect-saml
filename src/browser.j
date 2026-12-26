@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-3.0-only
 # SPDX-FileCopyrightText: Copyright (C) 2026 mplx <developer@mplx.eu>
-# pragma-jennifer-version: >=0.29.0
+# pragma-jennifer-version: >=0.31.0
 # pragma-jennifer-capability: net
 # pragma-jennifer-capability: exec
 
@@ -46,7 +46,7 @@ func launchBrowser(prof as types.Profile, url as string) {
     try {
         # Nothing waits on this one, and a captured stream with no reader is a
         # pipe waiting to fill.
-        def child as os.Process init os.spawnWith(
+        def child as os.Process init os.spawn(
             [$prof.browser, $url],
             os.SpawnOptions{stdout: "discard", stderr: "discard"});
         util.note($prof, io.sprintf("launched %s (pid %d)", $prof.browser, $child.pid));
@@ -568,14 +568,14 @@ func captureTokenViaCdp(prof as types.Profile, ar as types.AuthRequest) {
     # rather than only that the port never opened.
     def logPath as string init fs.makeTempFile();
     defer util.removeQuietly($logPath);
-    def child as os.Process init os.spawnWith(
+    def child as os.Process init os.spawn(
         $argv,
         os.SpawnOptions{stdout: "discard", stderr: $logPath});
     errdefer stopBrowser($child);
     util.note($prof, io.sprintf("browser pid %d", $child.pid));
 
     def wsUrl as string init cdpEndpoint($prof.cdpPort, 20000, $child, $logPath);
-    def conn as websocket.Conn init websocket.connectWith(
+    def conn as websocket.Conn init websocket.connect(
         $wsUrl,
         websocket.Options{timeoutMs: types.CDP_RECEIVE_MS});
     errdefer closeCaptureBrowser($conn, $child);
